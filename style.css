@@ -1,0 +1,212 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f4f4;
+  color: #171717;
+}
+.topbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  background: #7b1f2a;
+  color: white;
+}
+h1 { margin: 0 0 4px; font-size: 24px; }
+p { margin: 0; }
+.fileButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: white;
+  color: #7b1f2a;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fileButton input { display: none; }
+main { padding: 18px; }
+.hidden { display: none !important; }
+.emptyState {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 1px 8px rgba(0,0,0,.08);
+}
+.controls {
+  display: grid;
+  grid-template-columns: 2fr auto 1fr 1fr 1fr auto auto auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+input, select, button {
+  min-height: 42px;
+  border: 1px solid #d0d0d0;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 15px;
+  background: white;
+}
+button { cursor: pointer; font-weight: 600; }
+.primaryButton { background: #7b1f2a; color: white; border-color: #7b1f2a; }
+.summary {
+  display: flex;
+  gap: 14px;
+  margin: 10px 0 14px;
+  font-weight: 700;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(0,0,0,.08);
+}
+.cardHeader {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+.photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  background: #e9e9e9;
+  object-fit: cover;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.noPhoto {
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  background: #e9e9e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+.personName { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.meta { color: #555; font-size: 14px; line-height: 1.35; }
+.visit { padding: 12px; border-top: 1px solid #f0f0f0; }
+.visit:first-child { border-top: 0; }
+.visitTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.badge {
+  background: #f1e1e4;
+  color: #6f1c26;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.description {
+  white-space: pre-wrap;
+  color: #222;
+  line-height: 1.35;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.modal img {
+  max-width: 96vw;
+  max-height: 92vh;
+  border-radius: 8px;
+}
+.modalClose {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 28px;
+}
+@media (max-width: 800px) {
+  .topbar { flex-direction: column; align-items: stretch; }
+  .controls { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+}
+
+.photoMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.smallButton {
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #7b1f2a;
+  background: #fff;
+  border: 1px solid #7b1f2a;
+}
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0 8px;
+}
+#loadMore {
+  min-width: 160px;
+}
+.galleryGrid {
+  width: min(1100px, 96vw);
+  max-height: 88vh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+.galleryPhoto {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #222;
+}
+.singlePhotoMode .galleryGrid { display: none; }
+.galleryMode .modalClose { background: white; }
+@media (max-width: 800px) {
+  .galleryGrid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .galleryPhoto { height: 130px; }
+}
+
+.dateFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #444;
+}
+.dateFilter input {
+  min-width: 150px;
+}

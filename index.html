@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Перегляд бази відвідувань</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>База відвідувань</h1>
+      <p>Файл бази не завантажується на сервер. Він читається тільки у вашому браузері.</p>
+    </div>
+    <label class="fileButton">
+      Проглянути базу
+      <input id="dbFile" type="file" accept=".db,.sqlite,.sqlite3" />
+    </label>
+  </header>
+
+  <main>
+    <section id="emptyState" class="emptyState">
+      <h2>Базу ще не відкрито</h2>
+      <p>Натисніть “Проглянути базу” і виберіть файл <b>baza_vidviduvan.db</b>.</p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="controls">
+        <input id="search" type="search" placeholder="Пошук: ПІБ, область, опис, нагорода..." />
+        <button id="searchButton" class="primaryButton">Пошук</button>
+        <select id="oblastFilter">
+          <option value="">Усі області</option>
+        </select>
+        <select id="visitorFilter">
+          <option value="">Усі підрозділи</option>
+        </select>
+        <select id="typeFilter">
+          <option value="">Усі типи</option>
+        </select>
+        <label class="dateFilter">
+          <span>Дата від</span>
+          <input id="dateFromFilter" type="date" />
+        </label>
+        <label class="dateFilter">
+          <span>Дата до</span>
+          <input id="dateToFilter" type="date" />
+        </label>
+        <button id="resetFilters">Скинути</button>
+      </div>
+
+      <div class="summary">
+        <span id="totalCards">Карток: 0</span>
+        <span id="totalVisits">Відвідувань: 0</span>
+        <span id="shownCards">Показано: 0</span>
+      </div>
+
+      <div id="cards" class="cards"></div>
+      <div class="loadMoreWrap">
+        <button id="loadMore" class="primaryButton hidden">Ще +</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="photoModal" class="modal hidden">
+    <button id="closeModal" class="modalClose">×</button>
+    <img id="modalImage" alt="Фото" />
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
